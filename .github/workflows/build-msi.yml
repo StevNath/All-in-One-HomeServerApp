@@ -24,10 +24,15 @@ jobs:
         run: npm install -g @tauri-apps/cli@^2
 
       - name: Install WiX Toolset
+        shell: pwsh
         run: |
           winget install -e --id WiX.Toolset --accept-package-agreements --accept-source-agreements --disable-interactivity
-          # WiX v4+ installs to Program Files
-          echo "WIX=$env:ProgramFiles(x86)\WiX Toolset v4.0\bin" >> $env:GITHUB_ENV
+          $bin = @("$env:ProgramFiles", "${env:ProgramFiles(x86)}") | ForEach-Object {
+            Get-ChildItem (Join-Path $_ "WiX Toolset*") -Directory -ErrorAction SilentlyContinue
+          } | ForEach-Object { Join-Path $_.FullName "bin" } |
+            Where-Object { Test-Path (Join-Path $_ "candle.exe") } | Select-Object -First 1
+          if (-not $bin) { throw "WiX candle.exe not found after install" }
+          Add-Content $env:GITHUB_PATH $bin
 
       - name: Install frontend dependencies
         run: npm ci
