@@ -30,7 +30,7 @@ jobs:
         run: npm run build
 
       - name: Build MSI with Tauri
-        run: npm run tauri build -- --bundle msi
+        run: npm run tauri build -- --bundles msi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
