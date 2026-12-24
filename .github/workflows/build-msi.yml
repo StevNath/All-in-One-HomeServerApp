@@ -21,11 +21,11 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install Tauri CLI
-        run: cargo install tauri-cli --version ^2 --locked
+        run: npm install -g @tauri-apps/cli@^2
 
       - name: Install WiX Toolset
         run: |
-          winget install -e --id WiX.Toolset
+          winget install -e --id WiX.Toolset --accept-package-agreements --accept-source-agreements --disable-interactivity
           # WiX v4+ installs to Program Files
           echo "WIX=$env:ProgramFiles(x86)\WiX Toolset v4.0\bin" >> $env:GITHUB_ENV
 
